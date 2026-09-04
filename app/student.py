@@ -1,10 +1,11 @@
 class Student:
-    def __init__(self,id,name,age,grade,email):
+    def __init__(self,id,name,age,grade,email,number):
         self.id=id
         self.name=name
         self.age=age
         self.grade=grade
         self.email=email
+        self.number=number
     def __str__(self):
         return f" id:{self.id} \n name:{self.name}\n age:{self.age}\n grade:{self.grade}, \n email:{self.email}"
     def __repr__(self):
