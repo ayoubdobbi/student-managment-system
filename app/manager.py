@@ -12,15 +12,15 @@ class Student_manager:
     def __repr__(self):
         return f"{self.students}"
 
-    def add_student(self, id, name, age, grade, email):
-        s = Student(id, name, age, grade, email)
+    def add_student(self, id, name, age, grade, email,number):
+        s = Student(id, name, age, grade, email,number)
 
-        p = sqlite3.connect("student.db")
+        p = sqlite3.connect("students.db")
         cr = p.cursor()
 
         cr.execute(
-            "INSERT INTO student (id,name,age,grade,email) VALUES(?,?,?,?,?)",
-            (s.id, s.name, s.age, str(s.grade), s.email)
+            "INSERT INTO students (id,name,age,grade,email,number) VALUES(?,?,?,?,?,?)",
+            (s.id, s.name, s.age, str(s.grade), s.email,s.number)
         )
 
         p.commit()
@@ -29,11 +29,11 @@ class Student_manager:
         return True
 
     def find_student_name(self, name):
-        p = sqlite3.connect("student.db")
+        p = sqlite3.connect("students.db")
         cr = p.cursor()
 
         cr.execute(
-            "SELECT * FROM student WHERE name=?",
+            "SELECT * FROM students WHERE name=?",
             (name,)
         )
 
@@ -46,11 +46,11 @@ class Student_manager:
         return None
 
     def find_student_id(self, id):
-        p = sqlite3.connect("student.db")
+        p = sqlite3.connect("students.db")
         cr = p.cursor()
 
         cr.execute(
-            "SELECT * FROM student WHERE id=?",
+            "SELECT * FROM students WHERE id=?",
             (id,)
         )
 
@@ -63,7 +63,7 @@ class Student_manager:
         return None
 
     def show_info(self):
-        b = self.connect_db_all("SELECT * FROM student")
+        b = self.connect_db_all("SELECT * FROM students")
 
         if b:
             return b
@@ -73,8 +73,19 @@ class Student_manager:
     def remove_student(self, name):
 
         rowcount = self.edit(
-            "DELETE FROM student WHERE name=?",
+            "DELETE FROM students WHERE name=?",
             (name,)
+        )
+
+        if rowcount == 1:
+            return True
+
+        return False
+    def update_student_number(self, id, new_number):
+
+        rowcount = self.edit(
+            "UPDATE students SET number=? WHERE id=?",
+            (new_number, id)
         )
 
         if rowcount == 1:
@@ -85,7 +96,7 @@ class Student_manager:
     def update_student_email(self, id, new_email):
 
         rowcount = self.edit(
-            "UPDATE student SET email=? WHERE id=?",
+            "UPDATE students SET email=? WHERE id=?",
             (new_email, id)
         )
 
@@ -97,7 +108,7 @@ class Student_manager:
     def update_student_grtade(self, id, new_grade):
 
         rowcount = self.edit(
-            "UPDATE student SET grade=? WHERE id=?",
+            "UPDATE students SET grade=? WHERE id=?",
             (str(new_grade), id)
         )
 
@@ -111,7 +122,7 @@ class Student_manager:
         best = 0
         t = 0
 
-        b = self.connect_db_all("SELECT * FROM student")
+        b = self.connect_db_all("SELECT * FROM students")
 
         if not b:
             return None
@@ -127,7 +138,7 @@ class Student_manager:
         return best
 
     def count(self):
-        b = self.connect_db("SELECT COUNT(*) FROM student")
+        b = self.connect_db("SELECT COUNT(*) FROM students")
 
         if b:
             return b[0]
@@ -138,7 +149,7 @@ class Student_manager:
 
         best = 0
 
-        b = self.connect_db_all("SELECT * FROM student")
+        b = self.connect_db_all("SELECT * FROM students")
 
         if not b:
             return None
@@ -186,7 +197,7 @@ class Student_manager:
 
     def connect_db(self, v):
 
-        p = sqlite3.connect("student.db")
+        p = sqlite3.connect("students.db")
         cr = p.cursor()
 
         cr.execute(v)
@@ -199,7 +210,7 @@ class Student_manager:
 
     def connect_db_all(self, v):
 
-        p = sqlite3.connect("student.db")
+        p = sqlite3.connect("students.db")
         cr = p.cursor()
 
         cr.execute(v)
@@ -212,7 +223,7 @@ class Student_manager:
 
     def edit(self, v, n):
 
-        p = sqlite3.connect("student.db")
+        p = sqlite3.connect("students.db")
         cr = p.cursor()
 
         cr.execute(v, n)

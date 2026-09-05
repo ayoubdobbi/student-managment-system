@@ -7,9 +7,18 @@ class Student:
         self.email=email
         self.number=number
     def __str__(self):
-        return f" id:{self.id} \n name:{self.name}\n age:{self.age}\n grade:{self.grade}, \n email:{self.email}"
+        return f" id:{self.id} \n name:{self.name}\n age:{self.age}\n grade:{self.grade}, \n email:{self.email} \n number phone:{self.number}"
     def __repr__(self):
-        return f" [id]:{self.id} \n [name]:{self.name}\n [age]:{self.age}\n [grade]:{self.grade}, \n [email]:{self.email}"
+        return f" [id]:{self.id} \n [name]:{self.name}\n [age]:{self.age}\n [grade]:{self.grade}, \n [email]:{self.email} \n number phone:{self.number}"
+    @property
+    def number(self):
+        return self._number
+    @number.setter
+    def number(self,new_phone):
+        if len(str(new_phone))>10 or not isinstance(new_phone,int):
+            raise ValueError("must be valid number...........!")
+        self._number=new_phone
+        return self._number
     @property
     def age(self):
         return self._age

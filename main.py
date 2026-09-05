@@ -1,13 +1,14 @@
 from app.student import Student
 from app.manager import Student_manager
 import sqlite3
+
 manager=Student_manager()
-p=sqlite3.connect("student.db")
+p=sqlite3.connect("students.db")
 cr=p.cursor()
-cr.execute("CREATE TABLE IF NOT EXISTS student (id INTEGER PRIMARY KEY,name TEXT,age INTEGER,grade TEXT,email TEXT)")
+cr.execute("CREATE TABLE IF NOT EXISTS students (id INTEGER PRIMARY KEY,name TEXT,age INTEGER,grade TEXT,email TEXT,number INTEGER)")
 p.commit()
 p.close()
-#manager.load()
+
 def menu():
     print('''
 =============================
@@ -22,7 +23,8 @@ systeme students management
 7. Top student
 8. Number all student
 9. Statictic 
-10 Exit
+10. update phone number
+11. Exit
 ''')
 while True:
     menu()
@@ -38,8 +40,8 @@ while True:
                     grade=int(input(f"enter the {i+1} grade of student you want to add please : ").strip())
                     ga.append(grade)
                 email=input("enter the email of student you want to add please : ").strip().lower()
-                manager.add_student(id,name,age,ga,email)
-                
+                number=int(input("enter the number of student you want to add please : ").strip())
+                manager.add_student(id,name,age,ga,email,number)
             except ValueError as e :
                 print(f"enter valide information please............!")
         elif choose=="2":
@@ -116,6 +118,17 @@ while True:
         elif choose=="9":
             manager.statistic()
         elif choose=="10":
+            try:
+                id=int(input("enter the id of student you want to updated please : ").strip())
+                number=int(input("enter the new phone number of student you want to updated please : ").strip())
+                u=manager.update_student_number(id,number)
+                if u:
+                    print("the email of student is updated .......")
+                else:
+                    print("cant find the student")
+            except ValueError as e:
+                print (f"enter valid information {e} ............!")
+        elif choose=="11":
             break
         else :
             print (" wrrong choose ............")
